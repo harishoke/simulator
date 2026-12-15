@@ -1,0 +1,133 @@
+# Serendib Drive
+
+An open-world 3D driving simulator set in Sri Lanka, built with Three.js and TypeScript. It runs entirely in the
+browser, generates its whole island procedurally at load, and enforces **Sri Lankan road rules** — left-hand traffic,
+local speed limits, signal phases, one-way streets, no-overtaking hill roads and pedestrians with right of way.
+
+Everything you see is generated from code: there are no model files, no textures and no image downloads.
+
+## Quick start
+
+```bash
+npm install
+npm run dev          # http://127.0.0.1:5173
+```
+
+Production build (static, `base: './'`, works from any sub-path):
+
+```bash
+npm run build
+npm run preview      # http://127.0.0.1:4173
+```
+
+Requirements: Node 22+ for development, and a browser with WebGL 2 (current Chrome, Edge, Firefox or Safari).
+
+## Controls
+
+| Action | Key |
+| --- | --- |
+| Throttle / brake | `W` / `S` or `↑` / `↓` |
+| Steer | `A` / `D` or `←` / `→` |
+| Handbrake | `Space` |
+| Gear up / down | `E` / `Q` |
+| Camera (chase, far chase, hood, cinematic) | `C` |
+| Look back | `B` |
+| Indicators | `Z` / `X` |
+| Hazard lights | `J` |
+| Headlights | `L` |
+| Horn | `H` |
+| Reset to start point | `R` |
+| New job (free roam) | `Tab` |
+| Pause / menu | `Esc` |
+
+A gamepad works too: left stick steers, triggers drive, `A` handbrake, shoulder buttons change gear.
+
+## Game modes
+
+- **Free Roam** — the whole island with no clock. Press `Tab` for a delivery job anywhere.
+- **Delivery Run** — collect a tea consignment and deliver it before the timer runs out. Fines come out of your pay.
+- **Time Trial** — ten checkpoints across the city against the clock.
+- **Tea Crate Hunt** — gather crates scattered along the roads for cash.
+
+## Sri Lankan road rules that are actually enforced
+
+| Rule | What the game checks | Fine |
+| --- | --- | --- |
+| Keep left | Your lane offset against the direction of travel on a two-way road | Rs 3,500 |
+| One-way streets | Heading against the permitted direction of a one-way road | Rs 4,000 |
+| Speed limits | 40 km/h city, 56 km/h arterial, 72 km/h rural, 100 km/h expressway, 30 km/h lanes and hill towns | Rs 1,500–12,000 scaled by how far over |
+| Signals | Crossing the stop line on red or amber | Rs 5,000 |
+| No overtaking | Crossing the continuous yellow line on hatched hill roads | Rs 3,000 |
+| Pedestrian priority | Striking a pedestrian (they walk the pavements) | Rs 10,000 |
+| Collisions | Hitting traffic or buildings | Rs 2,500+ |
+
+Signals run a full green → amber → all-red → green cycle per junction axis and switch to **flashing amber** between
+22:30 and 05:30, like Sri Lankan junctions at night. Traffic AI obeys the same signals: buses and tuk-tuks stop, queue
+and pull away on their own.
+
+## The map
+
+- **8 km × 8 km** (64 km²) of continuous terrain, chunked into 64 meshes with vertex-coloured biomes.
+- **25 authored roads** totalling roughly 40 km: Galle Road, Marine Drive, Baseline Road, High Level Road, Kandy Road
+  (A1), the Kandy–Nuwara Eliya switchbacks (A5), the Outer Circular (E02), the Colombo–Katunayake Expressway (E03) and
+  the Southern Expressway (E01), plus Pettah lanes and the Kandy Lake loop.
+- **27 junctions** auto-detected from the geometry, 23 of them signalised, with stop lines, junction pads and
+  lane-accurate geometry.
+- **~4,500 buildings** across 16 districts, instanced by facade type: Colombo Fort and Pettah towers, Kollupitiya and
+  Borella mid-rise, Nugegoda suburbs, Kelaniya industry, Kandy, Peradeniya and Nuwara Eliya villages.
+- **Landmarks**: Lotus Tower, Kelaniya Raja Maha Viharaya dagoba, the Temple of the Tooth, the Nuwara Eliya hotel,
+  Galle Face Green, Independence Square, the Fort clock tower, Katunayake runway with a parked aircraft, and the
+  coastal railway.
+- Sea, Beira Lake, Kandy Lake and a paddy reservoir, a full day/night cycle with sun, stars, fog and streetlights, and
+  ~450 instanced lamp posts that glow after dark.
+- Traffic: cars, vans, three-wheelers, CTB buses, lorries and motorcycles, plus pedestrians walking the pavements.
+
+## Architecture
+
+```
+src/
+  core/      engine (renderer), input (keyboard + gamepad), audio (synthesised), procedural textures, RNG/noise
+  world/     config (map data), heightfield, roads (network + cut-and-fill heights), signals, terrain, road mesh,
+             buildings, props, landmarks, sky, world facade
+  vehicle/   player car mesh, bicycle-model physics, chase camera
+  traffic/   road-following traffic agents and pedestrians
+  rules/     Sri Lankan traffic law engine: detection, fines, licence points
+  game/      mode orchestration, jobs, collectibles, HUD wiring
+  ui/        HUD, menus, rotating minimap
+scripts/     headless checks: road-network invariants, simulation soak test, top-down map render
+```
+
+Notable implementation details:
+
+- **Road elevation** is solved with a constrained Laplace relaxation: junction pads pin a flat disc of samples, and the
+  rest of each road relaxes between them, so every junction meets flush at drivable grades (max 16%).
+- **Vehicle physics** is a bicycle model with slip-angle lateral forces, load transfer, a torque-curve engine, a
+  six-speed gearbox with automatic shifting, ABS, handbrake grip loss, aero drag and slope gravity.
+- **Collision** uses an oriented-box spatial hash of building footprints, pushing the car out along the shortest axis.
+- **The minimap** pre-projects road polylines and draws them rotated to the car's heading every frame.
+
+## Verification
+
+```bash
+npm test              # typecheck + road-network checks + 30 s simulation soak test
+npm run map           # writes .tmp/map-preview.png, a top-down render of the island
+npm run build         # production bundle
+```
+
+`npm test` checks the generated network (junction detection, shared junction elevations, drivable grades, lane-offset
+signs, speed-limit lookup), then builds the whole world headlessly and simulates 30 seconds of driving, traffic and
+law enforcement — asserting finite state, real driving speeds, the car staying on the surface, traffic staying in lane,
+and the signal cycle including the night-time flashing phase.
+
+## Performance notes
+
+The island builds in well under a second and stays cheap to draw: instanced buildings, props, tea bushes and
+pedestrians, merged road and marking geometry (four draw calls for the entire road network), one terrain material,
+and a shadow map that follows the car. It targets 60 fps at 1080p on integrated graphics; drop the pixel ratio in
+`src/core/engine.ts` if you need more headroom.
+
+## Known limits
+
+- No physics-engine dependency: the car collides with buildings and road traffic but not with kerbs, poles or signs.
+- The map is a stylised island rather than a surveyed reproduction; district positions are geographically inspired.
+- Pedestrians are decorative walkers, not full crossing agents.

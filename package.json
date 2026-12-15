@@ -1,0 +1,26 @@
+{
+  "name": "serendib-drive",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Serendib Drive - an open-world 3D driving simulator set in Sri Lanka, with Sri Lankan road rules",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "bundle:scripts": "rolldown scripts/smoke.ts -o .tmp/smoke.mjs -f esm -p node && rolldown scripts/simulate.ts -o .tmp/simulate.mjs -f esm -p node && rolldown scripts/preview.ts -o .tmp/preview.mjs -f esm -p node",
+    "test:network": "rolldown scripts/smoke.ts -o .tmp/smoke.mjs -f esm -p node && node .tmp/smoke.mjs",
+    "test:sim": "rolldown scripts/simulate.ts -o .tmp/simulate.mjs -f esm -p node && node .tmp/simulate.mjs",
+    "map": "rolldown scripts/preview.ts -o .tmp/preview.mjs -f esm -p node && node .tmp/preview.mjs",
+    "test": "npm run typecheck && npm run test:network && npm run test:sim"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "5.9.3",
+    "vite": "^8.4.3"
+  }
+}
