@@ -6,6 +6,17 @@ local speed limits, signal phases, one-way streets, no-overtaking hill roads and
 
 Everything you see is generated from code: there are no model files, no textures and no image downloads.
 
+## Rebuild in progress: real Sri Lanka
+
+The current released game uses a handcrafted island. It is being rebuilt against the plan below, tracked in
+`docs/REBUILD.md`.
+
+![Colombo from OpenStreetMap](docs/osm-colombo-preview.png)
+
+The preview above is *real* OpenStreetMap data of Colombo — 22,026 road ways, 164,899 building footprints with heights,
+the real coastline, Beira Lake and Galle Face Green — extracted with `tools/osm/extract.py` into
+`data/colombo.osm.json.gz` (5.7 MB) and rendered by `tools/osm/preview.py`.
+
 ## Quick start
 
 ```bash
