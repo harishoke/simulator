@@ -54,7 +54,7 @@ Rebuilding Serendib Drive as a realistic Sri Lanka driving simulator. Decisions 
 
 ### Driving the real map today
 
-`npm run dev` loads `public/data/colombo.osm.json.gz`, inflates it in the browser and builds:
+`npm run dev` loads `assets/maps/colombo.osm.bin` (5.5 MB, plain binary — no gzip) and builds:
 
 - 16,000 road ways at 9 m sample spacing, keeping real names (`Galle Road`, `Vauxhall Street`), lane counts,
   maxspeed limits and one-way flags

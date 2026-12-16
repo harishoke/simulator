@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
-import { parseOsmData, type OsmData } from '../src/world/osmdata.ts';
+import type { OsmData } from '../src/world/osmdata.ts';
+import { decodeOsmBinary } from '../src/world/osmbin.ts';
 
-export function loadOsmFromDisk(path = 'assets/maps/colombo.osm.json.gz'): OsmData {
+export function loadOsmFromDisk(path = 'assets/maps/colombo.osm.bin'): OsmData {
   const buffer = readFileSync(path);
-  return parseOsmData(JSON.parse(gunzipSync(buffer).toString('utf8')));
+  const view = new Uint8Array(buffer);
+  return decodeOsmBinary(view.buffer.slice(view.byteOffset, view.byteOffset + view.byteLength) as ArrayBuffer);
 }

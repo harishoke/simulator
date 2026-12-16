@@ -14,10 +14,13 @@ python3 tools/osm/extract.py \
   --pbf sri-lanka.osm.pbf \
   --bbox 79.800,6.790,79.960,6.960 \
   --origin 79.86,6.92 \
-  --out assets/maps/colombo.osm.json.gz
+  --out .tmp/colombo.osm.json.gz
 
 # Optional sanity render (writes docs/osm-colombo-preview.png)
-python3 tools/osm/preview.py assets/maps/colombo.osm.json.gz docs/osm-colombo-preview.png
+python3 tools/osm/preview.py .tmp/colombo.osm.json.gz docs/osm-colombo-preview.png
+
+# Pack into the binary the game loads (5.5 MB, no gzip)
+python3 tools/osm/pack.py .tmp/colombo.osm.json.gz assets/maps/colombo.osm.bin
 ```
 
 Other areas use the same command with a different `--bbox` and `--origin`, for example:
@@ -28,7 +31,14 @@ Other areas use the same command with a different `--bbox` and `--origin`, for e
 | Galle | `80.180,6.010,80.260,6.070` | `80.217,6.030` |
 | Jaffna | `80.000,9.630,80.050,9.700` | `80.010,9.670` |
 
-## Output format
+## Shipped format
+
+`assets/maps/colombo.osm.bin` is what the game fetches: a plain little-endian binary (magic `SDM1`) with a string
+table, quantised geometry (quarter-metre units, first point absolute, the rest `int16` deltas) and a class code per
+road. No gzip and no `DecompressionStream`, so no browser or antivirus can refuse it, and it decodes in about 450 ms
+instead of 800 ms for the JSON.
+
+## JSON output format
 
 ```jsonc
 {
