@@ -1,10 +1,13 @@
 import * as THREE from 'three';
-import { createRoadNetwork, type RoadNetwork } from './roads';
+import type { RoadNetwork } from './roads';
+import { createOsmNetwork } from './osmnetwork';
+import { buildTerrainProfile, type OsmData } from './osmdata';
+import { setOsmTerrain } from './heightfield';
 import { Surface, Terrain } from './terrain';
 import { RoadMeshes, ROAD_LIFT } from './roadmesh';
-import { Buildings } from './buildings';
+import { OsmBuildings } from './osmbuildings';
 import { Props } from './props';
-import { Landmarks } from './landmarks';
+
 import { Sky } from './sky';
 import { SignalSystem } from './signals';
 import { Signage } from './signage';
@@ -16,16 +19,18 @@ export class World {
   readonly surface: Surface;
   readonly terrain: Terrain;
   readonly roadMeshes: RoadMeshes;
-  readonly buildings: Buildings;
+  readonly buildings: OsmBuildings;
   readonly props: Props;
   readonly signage: Signage;
-  readonly landmarks: Landmarks;
+
   readonly sky: Sky;
   private lastNight = -1;
 
-  constructor(scene: THREE.Scene, onProgress: (message: string) => void) {
-    onProgress('Surveying the island');
-    this.network = createRoadNetwork();
+  constructor(scene: THREE.Scene, onProgress: (message: string) => void, osm: OsmData) {
+    onProgress('Reading OpenStreetMap extracts');
+    const profile = buildTerrainProfile(osm);
+    setOsmTerrain(profile);
+    this.network = createOsmNetwork(osm, profile.landY).network;
     this.signals = new SignalSystem(this.network.junctions);
 
     onProgress('Shaping hills and coastline');
@@ -37,17 +42,13 @@ export class World {
     this.roadMeshes = new RoadMeshes(this.network);
     scene.add(this.roadMeshes.group);
 
-    onProgress('Raising Colombo and Kandy');
-    this.buildings = new Buildings(this.network, this.surface);
+    onProgress('Raising real Colombo buildings');
+    this.buildings = new OsmBuildings(osm);
     scene.add(this.buildings.group);
 
     onProgress('Planting palms and paddy');
     this.props = new Props(this.network, this.surface);
     scene.add(this.props.group);
-
-    onProgress('Finishing landmarks');
-    this.landmarks = new Landmarks(this.surface);
-    scene.add(this.landmarks.group);
 
     this.signage = new Signage(this.network, this.surface);
     scene.add(this.signage.group);

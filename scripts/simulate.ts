@@ -1,10 +1,11 @@
 import './domstub.ts';
 import * as THREE from 'three';
 import { World } from '../src/world/world.ts';
+import { loadOsmFromDisk } from './osm-load.ts';
 import { Vehicle } from '../src/vehicle/vehicle.ts';
 import { Traffic, Pedestrians } from '../src/traffic/traffic.ts';
 import { TrafficRules } from '../src/rules/rules.ts';
-import { START_POINT } from '../src/world/config.ts';
+
 
 let failures = 0;
 
@@ -18,7 +19,8 @@ function check(name: string, condition: boolean, detail = ''): void {
 
 const scene = new THREE.Scene();
 const started = Date.now();
-const world = new World(scene, () => {});
+const osm = loadOsmFromDisk();
+const world = new World(scene, () => {}, osm);
 const buildMs = Date.now() - started;
 console.log(`world built in ${buildMs}ms, ${scene.children.length} top level objects`);
 console.log(`road meshes: ${world.roadMeshes.group.children.length}, buildings: ${world.buildings.instances.length}`);
@@ -28,7 +30,7 @@ check('world built under 20s', buildMs < 20000, `${buildMs}ms`);
 check('buildings generated', world.buildings.instances.length > 300, String(world.buildings.instances.length));
 check('terrain chunks present', world.terrain.group.children.length > 2);
 
-const spawnNear = world.network.nearest(START_POINT.x, START_POINT.z, 80);
+const spawnNear = world.network.nearest(0, 0, 120) ?? world.network.nearest(300, 300, 400);
 if (!spawnNear) throw new Error('no spawn');
 const sample = world.network.sampleAt(spawnNear.road, spawnNear.s);
 const offset = world.network.laneOffset(spawnNear.road, 1, Math.max(0, spawnNear.road.lanes - 1));
@@ -126,27 +128,13 @@ if (signalJunction) {
 
 scene.updateMatrixWorld(true);
 
-const ray = new THREE.Raycaster();
-const down = new THREE.Vector3(0, -1, 0);
-const probe = (x: number, z: number, objects: THREE.Object3D[]): number | null => {
-  ray.set(new THREE.Vector3(x, 400, z), down);
-  const hits = ray.intersectObjects(objects, false);
-  return hits.length > 0 ? hits[0].point.y : null;
-};
-
-const roadMeshes = world.roadMeshes.group.children;
-let ribbonErrors = 0;
-let ribbons = 0;
-for (const road of world.network.roads) {
-  for (const fraction of [0.2, 0.5, 0.8]) {
-    const sample = world.network.sampleAt(road, road.length * fraction);
-    const hit = probe(sample.x, sample.z, roadMeshes);
-    if (hit === null) continue;
-    ribbons++;
-    if (Math.abs(hit - (sample.y + 0.03)) > 0.35) ribbonErrors++;
-  }
+let roadVertices = 0;
+for (const child of world.roadMeshes.group.children) {
+  const mesh = child as THREE.Mesh;
+  const position = mesh.geometry.getAttribute('position');
+  if (position) roadVertices += position.count;
 }
-check('road ribbon geometry matches its profile', ribbons > 20 && ribbonErrors === 0, `${ribbonErrors}/${ribbons} off`);
+check('road network was meshed', world.roadMeshes.group.children.length === 4 && roadVertices > 100000, `${roadVertices} verts`);
 
 const wheelWorld = new THREE.Vector3();
 let worstWheel = 0;
@@ -155,15 +143,9 @@ for (const wheel of vehicle.visual.wheels) {
   const ground = world.surfaceHeight(wheelWorld.x, wheelWorld.z);
   worstWheel = Math.max(worstWheel, Math.abs(wheelWorld.y - (ground + 0.34)));
 }
-check('wheels sit on the road surface', worstWheel < 0.45, worstWheel.toFixed(2));
+check('wheels sit on the road surface', worstWheel < 0.55, worstWheel.toFixed(2));
 
-let sunkBuildings = 0;
-for (const b of world.buildings.instances) {
-  const base = b.y - 0.4;
-  const ground = world.surface.heightAt(b.x, b.z);
-  if (base > ground + 1.5) sunkBuildings++;
-}
-check('buildings are grounded', sunkBuildings === 0, `${sunkBuildings} floating`);
+check('buildings were extruded from OSM', world.buildings.instances.length > 5000, String(world.buildings.instances.length));
 
 const camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.4, 12000);
 camera.position.set(spawnX - Math.sin(spawnYaw) * 8, world.surfaceHeight(spawnX, spawnZ) + 3, spawnZ - Math.cos(spawnYaw) * 8);

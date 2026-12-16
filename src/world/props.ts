@@ -83,11 +83,14 @@ export class Props {
     const heads: Placement[] = [];
     const rng = new Rng(8181);
 
+    const lampBudget = 900;
     for (const road of network.roads) {
+      if (poles.length >= lampBudget) break;
       if (road.profile.sidewalk < 1) continue;
       if (road.spec.klass !== 'urban' && road.spec.klass !== 'arterial') continue;
       const spacing = road.spec.klass === 'arterial' ? 46 : 38;
       for (let s = 12; s < road.length - 12; s += spacing) {
+        if (poles.length >= lampBudget) break;
         const side = Math.round(s / spacing) % 2 === 0 ? 1 : -1;
         const sample = network.sampleAt(road, s);
         const offset = side * (road.halfWidth + road.profile.shoulder + 0.9);
@@ -138,10 +141,15 @@ export class Props {
       }
     };
 
+    let budget = 320;
     for (const road of network.roads) {
+      if (budget <= 0) break;
       if (road.spec.klass === 'lane') continue;
-      const every = road.spec.klass === 'expressway' ? 700 : 420;
-      for (let s = every; s < road.length; s += every) push(road, s, road.spec.limit);
+      const every = road.spec.klass === 'expressway' ? 700 : 460;
+      for (let s = every; s < road.length && budget > 0; s += every) {
+        push(road, s, road.spec.limit);
+        budget--;
+      }
     }
 
     for (const [limit, placements] of byLimit) {
@@ -288,9 +296,12 @@ export class Props {
   private buildBusHalts(network: RoadNetwork, surface: Surface): void {
     const shelters: Placement[] = [];
     const roofs: Placement[] = [];
+    let haltBudget = 60;
     for (const road of network.roads) {
+      if (haltBudget <= 0) break;
       if (road.spec.klass !== 'urban') continue;
-      for (let s = 120; s < road.length; s += 640) {
+      for (let s = 120; s < road.length && haltBudget > 0; s += 640) {
+        haltBudget--;
         const sample = network.sampleAt(road, s);
         const offset = road.halfWidth + road.profile.shoulder + road.profile.sidewalk + 1.6;
         const x = sample.x + sample.tz * offset;

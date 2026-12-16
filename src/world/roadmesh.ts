@@ -143,6 +143,7 @@ function solid(
   color: THREE.Color,
   s0 = 0,
   s1 = road.length,
+  step = 4,
 ): void {
   sweep(builder, road, network, {
     offsetA: offset - width / 2,
@@ -153,7 +154,7 @@ function solid(
     color,
     s0,
     s1,
-    step: 3,
+    step: Math.max(3, step),
   });
 }
 
@@ -198,6 +199,8 @@ export class RoadMeshes {
     const kerbs = new Builder();
 
     for (const road of network.roads) {
+      const minor = road.spec.klass === 'urban' || road.spec.klass === 'lane';
+      const step = road.spec.klass === 'expressway' ? 4 : minor ? 11 : 6;
       const half = road.halfWidth;
       const shoulder = road.profile.shoulder;
       const edge = half + shoulder;
@@ -210,9 +213,10 @@ export class RoadMeshes {
         uScale: 5,
         vScale: 5,
         color: WHITE,
+        step,
       });
 
-      if (shoulder > 0.2) {
+      if (shoulder > 0.2 && !minor) {
         for (const sign of [-1, 1]) {
           sweep(asphalt, road, network, {
             offsetA: sign * half,
@@ -221,12 +225,13 @@ export class RoadMeshes {
             uScale: 4,
             vScale: 4,
             color: SHOULDER,
+            step,
           });
         }
       }
 
-      solid(markings, road, network, -half + 0.22, 0.14, WHITE);
-      solid(markings, road, network, half - 0.22, 0.14, WHITE);
+      solid(markings, road, network, -half + 0.22, 0.14, WHITE, 0, road.length, step);
+      solid(markings, road, network, half - 0.22, 0.14, WHITE, 0, road.length, step);
 
       if (!road.spec.oneway) {
         if (road.spec.hatched) {
@@ -235,19 +240,19 @@ export class RoadMeshes {
         } else if (road.spec.klass === 'expressway' || road.spec.klass === 'arterial') {
           solid(markings, road, network, -0.17, 0.13, WHITE);
           solid(markings, road, network, 0.17, 0.13, WHITE);
-        } else {
+        } else if (!minor) {
           dashed(markings, road, network, 0, 0.12, WHITE, 3.5, 5);
         }
       }
 
-      for (let lane = 1; lane < road.lanes; lane++) {
+      for (let lane = 1; lane < road.lanes && !minor; lane++) {
         for (const sign of [-1, 1]) {
           if (road.spec.oneway && sign < 0) continue;
           dashed(markings, road, network, sign * lane * road.laneWidth, 0.11, WHITE, 2.5, 5.5);
         }
       }
 
-      if (road.profile.kerb) {
+      if (road.profile.kerb && !minor) {
         for (const sign of [-1, 1]) {
           sweep(kerbs, road, network, {
             offsetA: sign * edge,
@@ -256,6 +261,7 @@ export class RoadMeshes {
             uScale: 1.6,
             vScale: 1.6,
             color: KERB,
+            step: 16,
           });
           if (road.profile.sidewalk > 0.2) {
             sweep(pavement, road, network, {
@@ -265,10 +271,11 @@ export class RoadMeshes {
               uScale: 2,
               vScale: 2,
               color: PAVE,
+              step: 16,
             });
           }
         }
-      } else if (road.profile.sidewalk > 0.2) {
+      } else if (road.profile.sidewalk > 0.2 && !minor) {
         for (const sign of [-1, 1]) {
           sweep(pavement, road, network, {
             offsetA: sign * edge,
@@ -277,13 +284,16 @@ export class RoadMeshes {
             uScale: 2,
             vScale: 2,
             color: PAVE,
+            step: 16,
           });
         }
       }
     }
 
     for (const junction of network.junctions) {
-      disc(asphalt, junction.x, junction.y + ROAD_LIFT + 0.001, junction.z, junction.radius, WHITE, 30);
+      if (junction.radius >= 5) {
+        disc(asphalt, junction.x, junction.y + ROAD_LIFT + 0.001, junction.z, junction.radius, WHITE, junction.signal ? 14 : 8);
+      }
       if (!junction.signal) continue;
       for (const leg of junction.legs) {
         const road = network.roads[leg.road];

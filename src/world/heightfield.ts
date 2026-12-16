@@ -1,6 +1,6 @@
 import { clamp01, lerp, smoothstep } from '../core/math';
 import { fbm2 } from '../core/rand';
-import { DISTRICTS, LAKES, SEA_BED, WATER_LEVEL } from './config';
+import { DISTRICTS, LAKES, MAP_SIZE, SEA_BED, WATER_LEVEL } from './config';
 
 interface Hill {
   x: number;
@@ -20,6 +20,8 @@ const HILLS: Hill[] = [
 ];
 
 export function coastX(z: number): number {
+  const osm = osmCoastX(z);
+  if (osm !== null) return osm;
   return -1500 + 95 * Math.sin(z / 950) + 38 * Math.sin(z / 240 + 1.7);
 }
 
@@ -61,7 +63,50 @@ function urbanFactor(x: number, z: number): number {
   return best;
 }
 
+interface OsmTerrain {
+  coastline: Float32Array;
+  start: number;
+  cell: number;
+  lake: Uint8Array;
+  lakeRes: number;
+  landY: number;
+}
+
+let osmTerrain: OsmTerrain | null = null;
+
+export function setOsmTerrain(terrain: OsmTerrain | null): void {
+  osmTerrain = terrain;
+}
+
+export function osmCoastX(z: number): number | null {
+  if (!osmTerrain) return null;
+  const index = Math.round((z - osmTerrain.start) / osmTerrain.cell);
+  if (index < 0 || index >= osmTerrain.coastline.length) return null;
+  return osmTerrain.coastline[index];
+}
+
+function lakeAt(x: number, z: number): number {
+  if (!osmTerrain) return 0;
+  const t = osmTerrain;
+  const ix = Math.floor(((x + MAP_SIZE / 2) / MAP_SIZE) * t.lakeRes);
+  const iz = Math.floor(((z + MAP_SIZE / 2) / MAP_SIZE) * t.lakeRes);
+  if (ix < 0 || iz < 0 || ix >= t.lakeRes || iz >= t.lakeRes) return 0;
+  return t.lake[iz * t.lakeRes + ix];
+}
+
 export function rawHeightAt(x: number, z: number): number {
+  if (osmTerrain) {
+    const coast = osmCoastX(z);
+    if (coast !== null) {
+      if (x < coast) {
+        const t = smoothstep(0, 700, coast - x);
+        return lerp(-1.1, SEA_BED, t);
+      }
+      if (lakeAt(x, z) > 0) return WATER_LEVEL - 4.2;
+      const inland = x - coast;
+      return lerp(-1.1, osmTerrain.landY, smoothstep(0, 90, inland));
+    }
+  }
   const cx = coastX(z);
   const inland = x - cx;
   if (inland < 0) {

@@ -8,8 +8,9 @@ Everything you see is generated from code: there are no model files, no textures
 
 ## Rebuild in progress: real Sri Lanka
 
-The current released game uses a handcrafted island. It is being rebuilt against the plan below, tracked in
-`docs/REBUILD.md`.
+The world is now **real Colombo**, generated from OpenStreetMap: 16,000 road ways with their real names and speed
+limits, 4,614 junctions (348 signalised), 24,644 extruded building footprints, the real coastline and Beira Lake.
+The plan and status live in `docs/REBUILD.md`.
 
 ![Colombo from OpenStreetMap](docs/osm-colombo-preview.png)
 

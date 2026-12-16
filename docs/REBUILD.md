@@ -44,8 +44,24 @@ Rebuilding Serendib Drive as a realistic Sri Lanka driving simulator. Decisions 
 ## Status
 
 - [x] OSM pipeline: extract, preview, committed Colombo dataset
-- [ ] OSM roads driving the live world
-- [ ] OSM building footprints in 3D
-- [ ] Terrain and coastline from OSM water
+- [x] OSM roads driving the live world (16,000 roads, 4,614 junctions, 348 signals)
+- [x] OSM building footprints extruded in 3D (24,644 buildings)
+- [x] Terrain and coastline derived from the OSM data (flat coastal plain, sea and lake masks)
+- [x] Real road signs placed along the network
 - [ ] Vehicles and physics (Rapier)
+- [ ] Landmarks rebuilt at their real coordinates
 - [ ] Everything else
+
+### Driving the real map today
+
+`npm run dev` loads `public/data/colombo.osm.json.gz`, inflates it in the browser and builds:
+
+- 16,000 road ways at 9 m sample spacing, keeping real names (`Galle Road`, `Vauxhall Street`), lane counts,
+  maxspeed limits and one-way flags
+- 4,614 junctions from shared OSM endpoints, 348 of them signalised
+- 24,644 extruded building footprints with heights from `building:levels`
+- a flat coastal plain with the real coastline and Beira Lake carved out of the terrain
+- 79 real Sri Lankan road signs
+
+The old handcrafted island and its landmarks are no longer loaded; landmarks come back at their real coordinates in a
+later phase.
