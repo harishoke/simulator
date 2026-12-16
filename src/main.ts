@@ -1,6 +1,7 @@
 import { Engine } from './core/engine';
 import { World } from './world/world';
 import { parseOsmData, type OsmData } from './world/osmdata';
+import mapUrl from '../assets/maps/colombo.osm.json.gz?url';
 import { Game } from './game/game';
 
 const bootElement = document.getElementById('boot');
@@ -16,31 +17,54 @@ function frame(): Promise<void> {
   return new Promise((resolve) => requestAnimationFrame(() => resolve()));
 }
 
-function fail(message: string): void {
+function fail(title: string, detail = '', hint = ''): void {
   if (!bootElement) return;
+  bootElement.classList.remove('done');
   bootElement.innerHTML = `
     <div class="boot-card">
       <div class="boot-crest">සෙරෙන්දිබ්</div>
       <h1>Serendib Drive</h1>
-      <p class="boot-sub">${message}</p>
-      <p class="law-note">This simulator needs WebGL 2. Try an up-to-date Chrome, Edge, Firefox or Safari.</p>
+      <p class="boot-sub">${title}</p>
+      <pre class="boot-detail">${detail.replace(/</g, '&lt;')}</pre>
+      <p class="law-note">${hint}</p>
+      <button class="action" id="boot-retry">Try again</button>
     </div>`;
+  const retry = document.getElementById('boot-retry');
+  if (retry) retry.addEventListener('click', () => window.location.reload());
+}
+
+async function fetchBytes(url: string, retries = 2): Promise<ArrayBuffer> {
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(url, { cache: 'force-cache' });
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+      return await response.arrayBuffer();
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
 async function loadOsmData(status: (message: string) => void): Promise<OsmData> {
-  status('Downloading OpenStreetMap extract...');
-  const response = await fetch(`${import.meta.env.BASE_URL}data/colombo.osm.json.gz`);
-  if (!response.ok) throw new Error(`osm extract: HTTP ${response.status}`);
-  if (!response.body) throw new Error('osm extract: empty body');
-  const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+  status('Downloading the Colombo map (5.9 MB)...');
+  const bytes = await fetchBytes(mapUrl);
   status('Decoding streets and buildings...');
-  const text = await new Response(stream).text();
+  let text: string;
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('this browser cannot inflate gzip map data (DecompressionStream missing)');
+  }
+  const stream = new Response(bytes).body;
+  if (!stream) throw new Error('empty map response');
+  text = await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).text();
   return parseOsmData(JSON.parse(text));
 }
 
 async function boot(): Promise<void> {
   if (!canvas || !uiRoot) {
-    fail('The page did not load correctly.');
+    fail('The page did not load correctly', 'missing #scene or #ui', 'Reload the page.');
     return;
   }
 
@@ -48,7 +72,11 @@ async function boot(): Promise<void> {
   try {
     engine = new Engine(canvas);
   } catch (error) {
-    fail(`WebGL could not start: ${String(error)}`);
+    fail(
+      'WebGL 2 could not start',
+      String(error),
+      'Chrome, Edge, Firefox or Safari with hardware acceleration enabled is required. In Chrome check chrome://gpu.',
+    );
     return;
   }
 
@@ -56,7 +84,13 @@ async function boot(): Promise<void> {
   try {
     osm = await loadOsmData(setStatus);
   } catch (error) {
-    fail(`Could not load the map data: ${String(error)}`);
+    fail(
+      'Could not load the map data',
+      `${String(error)}\nattempted: ${new URL(mapUrl, document.baseURI).href}\npage: ${document.baseURI}`,
+      document.location.protocol === 'file:'
+        ? 'You opened index.html directly from disk. Browsers block file:// fetches, so run `npm run dev` and open the printed http://localhost address instead.'
+        : 'Open the browser dev tools (F12) → Network, reload, and look at the request for the .json.gz file. A 404 means the file is missing from the build, a failed request means the dev server is not serving it.',
+    );
     return;
   }
 

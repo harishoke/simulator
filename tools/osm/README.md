@@ -14,10 +14,10 @@ python3 tools/osm/extract.py \
   --pbf sri-lanka.osm.pbf \
   --bbox 79.800,6.790,79.960,6.960 \
   --origin 79.86,6.92 \
-  --out data/colombo.osm.json.gz
+  --out assets/maps/colombo.osm.json.gz
 
 # Optional sanity render (writes docs/osm-colombo-preview.png)
-python3 tools/osm/preview.py data/colombo.osm.json.gz docs/osm-colombo-preview.png
+python3 tools/osm/preview.py assets/maps/colombo.osm.json.gz docs/osm-colombo-preview.png
 ```
 
 Other areas use the same command with a different `--bbox` and `--origin`, for example:
