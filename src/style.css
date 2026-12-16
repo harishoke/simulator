@@ -110,6 +110,27 @@ body {
   }
 }
 
+.boot-detail {
+  text-align: left;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(244, 241, 232, 0.75);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(244, 241, 232, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0 0 14px;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+#boot-retry {
+  margin-top: 16px;
+  pointer-events: auto;
+}
+
 #boot-status {
   color: var(--muted);
   font-size: 13px;

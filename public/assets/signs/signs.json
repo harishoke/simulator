@@ -1,0 +1,634 @@
+[
+ {
+  "slug": "blind-people-crossing-ahead",
+  "en": "Blind people crossing Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Blind%20people%20crossing%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "bus-lane-ahead",
+  "en": "Bus Lane Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Bus%20Lane%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "children-present-crossing-ahead",
+  "en": "Children present crossing Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Children%20present%20crossing%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "cross-roads-ahead",
+  "en": "Cross Roads Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Cross%20Roads%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "cycle-lane-ahead",
+  "en": "Cycle Lane Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Cycle%20Lane%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "dangerous-ascent-ahead",
+  "en": "Dangerous Ascent Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Dangerous%20Ascent%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "dangerous-side-slopes-ahead",
+  "en": "Dangerous Side Slopes Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Dangerous%20Side%20Slopes%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "dual-carriage-way-ends",
+  "en": "Dual Carriage-way Ends",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Dual%20Carriage-way%20Ends.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "dual-carriage-way-starts-ahead",
+  "en": "Dual Carriage-way Starts Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Dual%20Carriage-way%20Starts%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "falling-rocks-ahead",
+  "en": "Falling Rocks Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Falling%20Rocks%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "give-way-ahead",
+  "en": "Give Way Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Give%20Way%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "left-bend-ahead",
+  "en": "Left Bend Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Left%20Bend%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "level-crossing-with-gates-ahead",
+  "en": "Level Crossing with Gates Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Level%20Crossing%20with%20Gates%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "light-signals-ahead",
+  "en": "Light Signals Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Light%20Signals%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "loose-aggregategravel-ahead",
+  "en": "Loose AggregateGravel Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Loose%20AggregateGravel%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "narrow-bridge-or-culvert-ahead",
+  "en": "Narrow Bridge or Culvert Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Narrow%20Bridge%20or%20Culvert%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "pedestrian-crossing-ahead",
+  "en": "Pedestrian Crossing Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Pedestrian%20Crossing%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "right-bend-ahead",
+  "en": "Right Bend Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Right%20Bend%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "road-ahead-on-a-quay",
+  "en": "Road Ahead on a Quay",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Road%20Ahead%20on%20a%20Quay.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "road-narrows-ahead",
+  "en": "Road Narrows Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Road%20Narrows%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "road-work-ahead",
+  "en": "Road Work Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Road%20Work%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "slippery-road-ahead",
+  "en": "Slippery Road Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Slippery%20Road%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "staggered-junction-ahead-with-first-side-road-to-left",
+  "en": "Staggered Junction Ahead with First Side Road to Left",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Staggered%20Junction%20Ahead%20with%20First%20Side%20Road%20to%20Left.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "staggered-junction-ahead-with-first-side-road-to-right",
+  "en": "Staggered Junction Ahead with First Side Road to Right",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Staggered%20Junction%20Ahead%20with%20First%20Side%20Road%20to%20Right.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "stop-ahead",
+  "en": "Stop Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Stop%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "t-junction-ahead",
+  "en": "T' Junction Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/T%27%20Junction%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "traffic-from-left-merges-ahead",
+  "en": "Traffic From Left Merges Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Traffic%20From%20Left%20Merges%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "traffic-from-right-merges-ahead",
+  "en": "Traffic From Right Merges Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Traffic%20From%20Right%20Merges%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "two-way-traffic-ahead",
+  "en": "Two-way Traffic Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Two-way%20Traffic%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "unprotected-level-crossing-ahead",
+  "en": "Unprotected Level Crossing Ahead",
+  "si": "",
+  "cat": "Danger Warning Signs",
+  "source": "https://pereradrivingschoolsl.com/img/Danger%20Warning%20Signs/Unprotected%20Level%20Crossing%20Ahead.png",
+  "kind": "warning"
+ },
+ {
+  "slug": "sign-02a912a83c7d",
+  "en": "",
+  "si": "ඉදිරියෙන් දකුණු පැත්තට හැරවිය යුතුයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-68.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-03491bff0365",
+  "en": "",
+  "si": "ප්‍රමුඛතා මාර්ගය",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-76.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-06827a5018a6",
+  "en": "",
+  "si": "වම් පැත්තට හැරවීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-47.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-06fd5894c567",
+  "en": "",
+  "si": "ඉදිරියෙන් වම්පසින් මාර්ගය පටුවීම ඇරඹේ",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-11.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-113ab169a865",
+  "en": "",
+  "si": "ඉදිරියෙන් දෙපසටම වාහන ගමන් කරනු ලබයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-21.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-138161c790b1",
+  "en": "",
+  "si": "කෙලින්ම ඉදිරියට ගමන් කල යුතුයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-70.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-1512cc9a3c1d",
+  "en": "",
+  "si": "ඉදිරියෙන් වම් පැත්තට හැරවිය යුතුයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-71.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-1567339d9c7a",
+  "en": "",
+  "si": "ඇතුල්වීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-46.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-1c252f3ae86f",
+  "en": "",
+  "si": "පාපැදි කරුවන් සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-58.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-1f300e14e26a",
+  "en": "",
+  "si": "දකුණු පැත්තෙන් පසු කරන්න",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-72-e1643954491917.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-2cb080c04125",
+  "en": "",
+  "si": "වම් පැත්තෙන් රථවාහන ප්‍රධාන මාර්ගයට එක්වන සන්ධිය ඉිදිරියෙන්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-18.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-30628d990813",
+  "en": "",
+  "si": "ලොරි රථ සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-52-e1643949344638.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-3bd9ce1e3fd0",
+  "en": "",
+  "si": "ඉදිරියෙන් ද්විත්ව මාර්ගය ඇරබේ",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-8.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-3e33debc1b9a",
+  "en": "",
+  "si": "යතුරුපැදි කරුවන් සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-59.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-3f612be75158",
+  "en": "",
+  "si": "උස සීමාව",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-81.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-3fd63ce7a831",
+  "en": "",
+  "si": "ඉදිරියෙන් පාපැදිකරුවන් මාර්ගය හරහා ගමන් කිරීමට ඉඩ ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-38-e1643947497376.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-484a0481e3a3",
+  "en": "",
+  "si": "ඉදිරියෙන් ළමයින් මාරුවන ස්ථානයකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-32.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-4f84cca6cdc2",
+  "en": "",
+  "si": "සියලුම වාහන සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-54.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-50fac88041c7",
+  "en": "",
+  "si": "වාහන නැවැත්වීම සහ පැටවීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-61.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-53bf54a6bfb2",
+  "en": "",
+  "si": "ඉදිරියෙන් ජලාශයකින් හෝ ගං ඉවුරකින් කෙළවර වේ",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-43.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-57efffa565e2",
+  "en": "",
+  "si": "වේග සීමාව",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-64.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-5a57f2a67224",
+  "en": "",
+  "si": "ඉදිරියෙන් ගල් කැබලි වැටීමට ඉඩ ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-30.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-5b2e22f1e8b7",
+  "en": "",
+  "si": "ඉදිරියෙන් පටු පාලමකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-20.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-620489893fe2",
+  "en": "",
+  "si": "වම් පැත්තට වංගුව ඉදිරියෙන්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-2.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-679a57cd1f30",
+  "en": "",
+  "si": "ඉදිරියෙන් ගේට්ටුව සහිත දුම්රිය හරස් මාර්ගයකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-34.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-6aac75db8fe9",
+  "en": "",
+  "si": "බස් රථ සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-53-e1643949236214.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-82932644eef9",
+  "en": "",
+  "si": "වම් පැත්තට හැරවිය යුතුයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-66.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-83625f524e48",
+  "en": "",
+  "si": "ඉදිරියෙන් මාර්ගය ඉඩ දෙනු",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-23-e1643946252159.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-913b831dad7f",
+  "en": "",
+  "si": "ප්‍රමුඛතාව අවසන්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-77-e1643957984216.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-945a1774a39a",
+  "en": "",
+  "si": "පළල සීමාව",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-80.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-a668a449b342",
+  "en": "",
+  "si": "ඇක්සලය මත බර සීමාව",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-63.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-b03555755206",
+  "en": "",
+  "si": "වාහන නැවැත්වීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-60.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-b0615b428989",
+  "en": "",
+  "si": "ඉදිරියෙන් වමට හා දකුණට පැති මාර්ග විහිදෙන මංසන්ධි දෙකකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-14.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-b0cf2572ee8f",
+  "en": "",
+  "si": "ඉදිරියෙන් අනාරක්ෂිත දුම්රිය හරස් මාර්ගයකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-35.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-bbc323ab8250",
+  "en": "",
+  "si": "පදිකයින් සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-57.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-c45257f5a426",
+  "en": "",
+  "si": "දකුණු පැත්තට හැරවිය යුතුයි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-67.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-c96f8d0eb8f7",
+  "en": "",
+  "si": "Y හැඩයේ මංසන්ධිය ඉදිරියෙන්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-17.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-ca0c2327493e",
+  "en": "",
+  "si": "ඉදිරියේ අන්ධ මිනිසුන් සදහා පදික මාරුවකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-33.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-cbec3785b6e6",
+  "en": "",
+  "si": "ඉදිරියෙන් දකුණුපසින් මාර්ගය පටුවීම ඇරඹේ",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-12.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-d1a65786e562",
+  "en": "",
+  "si": "මෝටර් රථ සහ යතුරු පැදි මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-51-e1643949136910.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-d1c35b61b7fc",
+  "en": "",
+  "si": "බර සීමාව",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-82.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-d2353d062160",
+  "en": "",
+  "si": "ඉදිරියෙන් නවතිනු",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-22.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-d7268aed734c",
+  "en": "",
+  "si": "ඉඩ දෙනු",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-75.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-e9084decd389",
+  "en": "",
+  "si": "දකුණු පැත්තට හැරවීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-48.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-e9f6414f359b",
+  "en": "",
+  "si": "ඉදිරියෙන් දකුණට හා වමට පැති මාර්ග විහිදෙන මංසන්ධි දෙකකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-15.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-eea35685b38f",
+  "en": "",
+  "si": "ඉදිරියෙන් පාපැදි ධාවන තීරුවකි",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-37-e1643947442427.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-f4920b8278fa",
+  "en": "",
+  "si": "ට්‍රේලරයක් සම්බන්ධ කල වාහන සදහා මාර්ගය වසා ඇත",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-55.png",
+  "kind": "regulatory"
+ },
+ {
+  "slug": "sign-fcc3a3570c49",
+  "en": "",
+  "si": "T හැඩයේ මංසන්ධිය ඉදිරියෙන්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-16.png",
+  "kind": "info"
+ },
+ {
+  "slug": "sign-fd72120591f6",
+  "en": "",
+  "si": "U හැඩය සිටින සේ හැරවීම තහනම්",
+  "cat": "lanka",
+  "source": "https://lankadrivingschool.lk/wp-content/uploads/2022/02/RDS-49.png",
+  "kind": "regulatory"
+ }
+]

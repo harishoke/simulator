@@ -472,6 +472,10 @@ export function createRoadNetwork(): RoadNetwork {
   const roads = buildRoads();
   const junctions = findJunctions(roads);
   assignHeights(roads, junctions);
+  return assembleNetwork(roads, junctions);
+}
+
+export function assembleNetwork(roads: Road[], junctions: Junction[]): RoadNetwork {
   const bucket = buildIndex(roads);
 
   const junctionGrid = new Map<number, Junction[]>();

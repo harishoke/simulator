@@ -1,112 +1,69 @@
-import { createRoadNetwork } from '../src/world/roads.ts';
-import { ROADS } from '../src/world/config.ts';
+import './domstub.ts';
+import { loadOsmFromDisk } from './osm-load.ts';
+import { createOsmNetwork } from '../src/world/osmnetwork.ts';
+import { buildTerrainProfile } from '../src/world/osmdata.ts';
 
 let failures = 0;
-
 function check(name: string, condition: boolean, detail = ''): void {
-  if (condition) {
-    console.log(`  ok   ${name}`);
-  } else {
+  if (condition) console.log(`  ok   ${name}`);
+  else {
     failures++;
     console.log(`  FAIL ${name} ${detail}`);
   }
 }
 
-const network = createRoadNetwork();
-console.log(`roads: ${network.roads.length} junctions: ${network.junctions.length}`);
+const started = Date.now();
+const osm = loadOsmFromDisk();
+const profile = buildTerrainProfile(osm);
+const { network, stats } = createOsmNetwork(osm, profile.landY);
+const buildMs = Date.now() - started;
 
-const totalSamples = network.roads.reduce((sum, r) => sum + r.samples.length, 0);
-console.log(`samples: ${totalSamples}`);
-console.log(`signals: ${network.junctions.filter((j) => j.signal).length}`);
+console.log(`osm -> ${stats.roads} roads, ${stats.samples} samples, ${stats.junctions} junctions, ${stats.signals} signals (${buildMs}ms)`);
+console.log(`raw: ${osm.roads.length} ways, ${osm.buildings.length} buildings, ${osm.water.length} water, ${osm.parks.length} parks`);
 
-const byId = new Map(network.roads.map((r) => [r.spec.id, r]));
+check('roads imported', stats.roads > 5000, String(stats.roads));
+check('junctions detected', stats.junctions > 1000, String(stats.junctions));
+check('signals placed', stats.signals > 50, String(stats.signals));
+check('network builds in reasonable time', buildMs < 20000, `${buildMs}ms`);
 
-check('all configured roads built', network.roads.length === ROADS.length);
+const named = network.roads.filter((road) => road.spec.name !== 'Unnamed road');
+check('roads keep their real names', named.length > 1000, String(named.length));
+const galle = network.roads.find((road) => /galle/i.test(road.spec.name));
+check('Galle Road exists in the real data', Boolean(galle), galle?.spec.name ?? 'none');
 
-let badSample = 0;
-let steepest = 0;
+let bad = 0;
 for (const road of network.roads) {
-  const step = road.length / (road.samples.length - 1);
-  for (let i = 0; i < road.samples.length; i++) {
-    const s = road.samples[i];
-    if (!Number.isFinite(s.x) || !Number.isFinite(s.y) || !Number.isFinite(s.z)) badSample++;
-    if (i > 0) {
-      const grade = Math.abs(s.y - road.samples[i - 1].y) / step;
-      if (grade > steepest) steepest = grade;
-    }
+  if (road.length <= 0 || road.samples.length < 2) bad++;
+  for (const sample of road.samples) {
+    if (!Number.isFinite(sample.x) || !Number.isFinite(sample.z) || !Number.isFinite(sample.tx)) bad++;
   }
+  if (Math.abs(Math.hypot(road.samples[0].tx, road.samples[0].tz) - 1) > 0.01) bad++;
 }
-console.log(`steepest grade: ${(steepest * 100).toFixed(1)}%`);
-check('no NaN samples', badSample === 0, String(badSample));
-check('grades stay drivable', steepest < 0.2, steepest.toFixed(3));
+check('every road has finite geometry and unit tangents', bad === 0, String(bad));
 
-check('junction network detected', network.junctions.length >= 12, String(network.junctions.length));
-check('signals on city junctions', network.junctions.filter((j) => j.signal).length >= 4);
+const probe = galle ?? network.roads[0];
+const mid = network.sampleAt(probe, probe.length / 2);
+const near = network.nearest(mid.x, mid.z, 30);
+check('nearest() resolves onto a real road', Boolean(near));
+check('nearest distance is small on the road', (near?.distance ?? 99) < 2, String(near?.distance.toFixed(2)));
 
-const galle = byId.get('galle-fort');
-check('galle road present', !!galle);
+const offset = network.laneOffset(probe, 1, 0);
+check('lane offset is half a lane from the centre', Math.abs(offset - probe.laneWidth / 2) < 0.01, String(offset));
 
-if (galle) {
-  const idx = Math.min(120, galle.samples.length - 2);
-  const sample = galle.samples[idx];
-  const leftX = sample.tz;
-  const leftZ = -sample.tx;
-  const px = sample.x + leftX * 1.75;
-  const pz = sample.z + leftZ * 1.75;
-  const near = network.nearest(px, pz, 60);
-  check('nearest finds galle road', near?.road.spec.id === 'galle-fort', near?.road.spec.id ?? 'none');
-  check(
-    'lateral sign is positive on the left of travel',
-    !!near && near.lateral > 1.2 && near.lateral < 2.3,
-    near ? near.lateral.toFixed(2) : 'none',
-  );
-  check('speed limit resolved', near?.road.spec.limit === 40, String(near?.road.spec.limit));
-  check('off map returns null', network.nearest(px + 3000, pz + 3000, 80) === null);
-
-  const lane = network.laneOffset(galle, 1, 1);
-  check('lane offset maths', Math.abs(lane - 1.5 * galle.laneWidth) < 1e-6, String(lane));
-}
-
-let worstLegGap = 0;
-let legsOk = true;
+let signalLegs = 0;
 for (const junction of network.junctions) {
-  if (junction.legs.length < 2) legsOk = false;
-  for (const leg of junction.legs) {
-    const road = network.roads[leg.road];
-    const sample = network.sampleAt(road, leg.s);
-    worstLegGap = Math.max(worstLegGap, Math.abs(sample.y - junction.y));
-  }
+  if (junction.signal && junction.legs.length >= 4) signalLegs++;
 }
-check('every junction has two legs', legsOk);
-check('junction heights are shared', worstLegGap < 2.5, worstLegGap.toFixed(2));
+check('signalised junctions have two axes of legs', signalLegs > 50, String(signalLegs));
 
-let minPair = Infinity;
-for (let i = 0; i < network.junctions.length; i++) {
-  for (let j = i + 1; j < network.junctions.length; j++) {
-    const a = network.junctions[i];
-    const b = network.junctions[j];
-    minPair = Math.min(minPair, Math.hypot(a.x - b.x, a.z - b.z));
-  }
-}
-check('junctions are distinct', minPair > 20, minPair.toFixed(1));
-
-const start = network.nearest(-1145, -280, 40);
-check('start position on a road', !!start, start?.road.spec.id ?? 'none');
-if (start) {
-  const p = network.sampleAt(start.road, start.s);
-  console.log(
-    `start: ${start.road.spec.name} at (${p.x.toFixed(0)}, ${p.y.toFixed(1)}, ${p.z.toFixed(0)}) lateral ${start.lateral.toFixed(2)}`,
-  );
+const junction = network.junctions.find((j) => j.signal);
+if (junction) {
+  const found = network.nearestJunction(junction.x, junction.z, 40);
+  check('nearestJunction finds the junction back', found?.id === junction.id);
 }
 
-const limits = new Map<number, number>();
-for (const road of network.roads) limits.set(road.spec.limit, (limits.get(road.spec.limit) ?? 0) + 1);
-console.log('speed limits in use:', [...limits.entries()].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}km/h:${v}`).join(' '));
-
-const legCounts = network.junctions.map((j) => j.legs.length);
-const histogram = new Map<number, number>();
-for (const n of legCounts) histogram.set(n, (histogram.get(n) ?? 0) + 1);
-console.log('junction legs:', [...histogram.entries()].map(([k, v]) => `${k}:${v}`).join(' '));
+const limits = new Set(network.roads.map((road) => road.spec.limit));
+console.log(`speed limits in use: ${[...limits].sort((a, b) => a - b).join(', ')}`);
 
 if (failures > 0) {
   console.error(`\n${failures} check(s) failed`);

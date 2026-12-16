@@ -1,4 +1,4 @@
-export const MAP_SIZE = 8000;
+export const MAP_SIZE = 19000;
 export const MAP_HALF = MAP_SIZE / 2;
 export const SEA_BED = -14;
 export const WATER_LEVEL = -1.4;

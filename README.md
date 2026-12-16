@@ -6,6 +6,27 @@ local speed limits, signal phases, one-way streets, no-overtaking hill roads and
 
 Everything you see is generated from code: there are no model files, no textures and no image downloads.
 
+## Rebuild in progress: real Sri Lanka
+
+The world is now **real Colombo**, generated from OpenStreetMap: 16,000 road ways with their real names and speed
+limits, 4,614 junctions (348 signalised), 24,644 extruded building footprints, the real coastline and Beira Lake.
+The plan and status live in `docs/REBUILD.md`.
+
+![Colombo from OpenStreetMap](docs/osm-colombo-preview.png)
+
+The preview above is *real* OpenStreetMap data of Colombo — 22,026 road ways, 164,899 building footprints with heights,
+the real coastline, Beira Lake and Galle Face Green — extracted with `tools/osm/extract.py` into
+`data/colombo.osm.json.gz` (5.7 MB) and rendered by `tools/osm/preview.py`.
+
+
+### Road signs are real Sri Lankan signs
+
+79 sign faces scraped from two Sri Lankan driving-school references, deduped, cropped and served as 192 px WebP with
+`signs.json` (English name, Sinhala name, kind). They are placed along the roads by `src/world/signage.ts`: warnings on
+rural and hill roads, regulatory signs in town. Catalogue: `docs/signs-catalogue.png`.
+
+![sign catalogue](docs/signs-catalogue.png)
+
 ## Quick start
 
 ```bash
