@@ -20,7 +20,26 @@ npm run build
 npm run preview      # http://127.0.0.1:4173
 ```
 
-Requirements: Node 22+ for development, and a browser with WebGL 2 (current Chrome, Edge, Firefox or Safari).
+Requirements: **Node 20.17+** (Node 22 LTS recommended) and a browser with WebGL 2 (current Chrome, Edge, Firefox
+or Safari). The toolchain is plain Vite 6 with esbuild and TypeScript, so it does not need a C++ toolchain or any
+platform-specific post-install step beyond npm's normal optional binaries.
+
+### Windows: "Cannot find native binding"
+
+Older npm versions can silently skip platform-specific optional dependencies
+([npm/cli#4828](https://github.com/npm/cli/issues/4828)). This repo pins the Windows binaries in
+`optionalDependencies`, so a clean install works, but if you have an existing `node_modules` from an older checkout:
+
+```bat
+rmdir /s /q node_modules
+del package-lock.json
+npm cache clean --force
+npm install
+npm run dev
+```
+
+CI runs the full suite on **Windows and Linux** with Node **20.17.0 and 22**, so a toolchain break shows up in Actions
+rather than on your machine.
 
 ## Controls
 
@@ -113,6 +132,15 @@ npm test              # typecheck + road-network checks + 30 s simulation soak t
 npm run map           # writes .tmp/map-preview.png, a top-down render of the island
 npm run build         # production bundle
 ```
+
+Every push and pull request runs `.github/workflows/ci.yml`, which repeats the typecheck, both test suites and the
+production build on a **4-way matrix**: Ubuntu and Windows, each on Node 20.17.0 and Node 22. The workflow also
+uploads the built `dist/` as an artifact, so you can download a working build straight from a green run without
+installing anything.
+
+To play it in a browser with no local toolchain at all, enable Pages for the repository
+(*Settings → Pages → Build and deployment → Source: GitHub Actions*) and run the **Deploy playable build** workflow,
+which publishes the same `dist/` to `https://<owner>.github.io/simulator/`.
 
 `npm test` checks the generated network (junction detection, shared junction elevations, drivable grades, lane-offset
 signs, speed-limit lookup), then builds the whole world headlessly and simulates 30 seconds of driving, traffic and
