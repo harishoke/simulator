@@ -7,6 +7,7 @@ import { Props } from './props';
 import { Landmarks } from './landmarks';
 import { Sky } from './sky';
 import { SignalSystem } from './signals';
+import { Signage } from './signage';
 import { lerp } from '../core/math';
 
 export class World {
@@ -17,6 +18,7 @@ export class World {
   readonly roadMeshes: RoadMeshes;
   readonly buildings: Buildings;
   readonly props: Props;
+  readonly signage: Signage;
   readonly landmarks: Landmarks;
   readonly sky: Sky;
   private lastNight = -1;
@@ -46,6 +48,10 @@ export class World {
     onProgress('Finishing landmarks');
     this.landmarks = new Landmarks(this.surface);
     scene.add(this.landmarks.group);
+
+    this.signage = new Signage(this.network, this.surface);
+    scene.add(this.signage.group);
+    void this.signage.load();
 
     this.sky = new Sky();
     scene.add(this.sky.group);

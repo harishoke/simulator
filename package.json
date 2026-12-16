@@ -12,7 +12,8 @@
     "test:network": "esbuild scripts/smoke.ts --bundle --platform=node --format=esm --target=node20 --outfile=.tmp/smoke.mjs --log-level=warning && node .tmp/smoke.mjs",
     "test:sim": "esbuild scripts/simulate.ts --bundle --platform=node --format=esm --target=node20 --outfile=.tmp/simulate.mjs --log-level=warning && node .tmp/simulate.mjs",
     "map": "esbuild scripts/preview.ts --bundle --platform=node --format=esm --target=node20 --outfile=.tmp/preview.mjs --log-level=warning && node .tmp/preview.mjs",
-    "test": "npm run typecheck && npm run test:network && npm run test:sim"
+    "test": "npm run typecheck && npm run test:network && npm run test:sim && npm run test:signs",
+    "test:signs": "esbuild scripts/signs-check.ts --bundle --platform=node --format=esm --target=node20 --outfile=.tmp/signs.mjs --log-level=warning && node .tmp/signs.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

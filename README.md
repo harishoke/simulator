@@ -17,6 +17,15 @@ The preview above is *real* OpenStreetMap data of Colombo — 22,026 road ways, 
 the real coastline, Beira Lake and Galle Face Green — extracted with `tools/osm/extract.py` into
 `data/colombo.osm.json.gz` (5.7 MB) and rendered by `tools/osm/preview.py`.
 
+
+### Road signs are real Sri Lankan signs
+
+79 sign faces scraped from two Sri Lankan driving-school references, deduped, cropped and served as 192 px WebP with
+`signs.json` (English name, Sinhala name, kind). They are placed along the roads by `src/world/signage.ts`: warnings on
+rural and hill roads, regulatory signs in town. Catalogue: `docs/signs-catalogue.png`.
+
+![sign catalogue](docs/signs-catalogue.png)
+
 ## Quick start
 
 ```bash
