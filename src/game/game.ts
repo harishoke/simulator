@@ -9,6 +9,8 @@ import { Hud, type GameMode, type HudView } from '../ui/hud';
 import { Minimap, type MapBlip } from '../ui/minimap';
 import { Input } from '../core/input';
 import { AudioEngine } from '../core/audio';
+import { ParticleSystem } from '../core/particles';
+import { SkidMarks } from '../core/skidmarks';
 import { clamp01, damp, fmtLkr } from '../core/math';
 import { Rng } from '../core/rand';
 
@@ -38,8 +40,13 @@ export class Game {
   private chase: ChaseCamera;
   private audio = new AudioEngine();
   private input = new Input();
+  private particles = new ParticleSystem();
+  private skidmarks = new SkidMarks();
   private scene: THREE.Scene;
   private rng = new Rng(9182);
+  private exhaustTimer = 0;
+  private prevImpact = 0;
+  private prevTrafficImpact = 0;
   state: GameState = 'menu';
   mode: GameMode = 'free';
   private job: Job | null = null;
@@ -107,6 +114,9 @@ export class Game {
     this.markers.visible = false;
     scene.add(this.markers);
 
+    scene.add(this.particles.points);
+    scene.add(this.skidmarks.group);
+
     this.input.attach(window);
     this.hud.mainMenu((mode) => this.start(mode));
     const unlock = (): void => {
@@ -126,6 +136,7 @@ export class Game {
     this.mode = mode;
     this.rules.reset();
     this.vehicle.reset(this.spawn.x, this.spawn.z, this.spawn.yaw, this.world);
+    this.skidmarks.reset();
     this.indicator = 'none';
     this.job = null;
     this.clearCrates();
@@ -135,6 +146,7 @@ export class Game {
     this.elapsed = 0;
     this.distance = 0;
     this.seenEvents = 0;
+    this.prevImpact = 0;
     if (mode === 'free') {
       this.setJobCard('Colombo, Sri Lanka', 'Keep left, obey the signals, mind the tuk-tuks.');
       this.markers.visible = false;
@@ -399,6 +411,85 @@ export class Game {
     }
   }
 
+  private updateVehicleEffects(dt: number): void {
+    const v = this.vehicle;
+    const sinYaw = Math.sin(v.yaw);
+    const cosYaw = Math.cos(v.yaw);
+    const speed = Math.abs(v.forwardSpeed);
+    const slip = Math.abs(v.lateralSpeed);
+
+    const near = this.world.network.nearest(v.position.x, v.position.z, 40);
+    const onAsphalt = near
+      ? near.distance < near.road.halfWidth + near.road.profile.shoulder + 0.6
+      : false;
+
+    const rearOffset = -1.35;
+    const wheelTrack = 0.82;
+    const rearLeftX = v.position.x + sinYaw * rearOffset + cosYaw * wheelTrack;
+    const rearLeftZ = v.position.z + cosYaw * rearOffset - sinYaw * wheelTrack;
+    const rearRightX = v.position.x + sinYaw * rearOffset - cosYaw * wheelTrack;
+    const rearRightZ = v.position.z + cosYaw * rearOffset + sinYaw * wheelTrack;
+    const rearY = this.world.surfaceHeight(v.position.x + sinYaw * rearOffset, v.position.z + cosYaw * rearOffset);
+
+    const handbrake = this.input.isDown('handbrake');
+    const skidding = (handbrake && speed > 3) || (slip > 2.5 && speed > 5) || (v.tractionLimited && speed > 8);
+    const burningOut = v.tractionLimited && this.input.throttle > 0.7 && speed < 12;
+
+    if (skidding || burningOut) {
+      const intensity = clamp01(slip / 5 + (handbrake ? 0.4 : 0) + (burningOut ? 0.5 : 0));
+      this.particles.emit('smoke', rearLeftX, rearY + 0.15, rearLeftZ, -sinYaw, -cosYaw, intensity);
+      this.particles.emit('smoke', rearRightX, rearY + 0.15, rearRightZ, -sinYaw, -cosYaw, intensity);
+
+      const leftY = this.world.surfaceHeight(rearLeftX, rearLeftZ);
+      const rightY = this.world.surfaceHeight(rearRightX, rearRightZ);
+      this.skidmarks.addSegment(
+        rearLeftX, leftY, rearLeftZ,
+        rearRightX, rightY, rearRightZ,
+        intensity,
+      );
+    } else {
+      this.skidmarks.breakTrail();
+    }
+
+    if (!onAsphalt && speed > 5) {
+      const dustIntensity = clamp01(speed / 20);
+      this.particles.emit('dust', rearLeftX, rearY + 0.1, rearLeftZ, -sinYaw, -cosYaw, dustIntensity);
+      this.particles.emit('dust', rearRightX, rearY + 0.1, rearRightZ, -sinYaw, -cosYaw, dustIntensity);
+    }
+
+    this.exhaustTimer -= dt;
+    if (this.exhaustTimer <= 0) {
+      const throttle = this.input.throttle;
+      const exhaustRate = throttle > 0.1 ? 0.06 : 0.25;
+      this.exhaustTimer = exhaustRate;
+      const exhaustX = v.position.x + sinYaw * -2.2 + cosYaw * 0.35;
+      const exhaustZ = v.position.z + cosYaw * -2.2 - sinYaw * 0.35;
+      const exhaustY = this.world.surfaceHeight(exhaustX, exhaustZ) + 0.3;
+      const intensity = throttle > 0.5 ? 1.5 : throttle > 0.1 ? 1.0 : 0.5;
+      this.particles.emit('exhaust', exhaustX, exhaustY, exhaustZ, -sinYaw, -cosYaw, intensity);
+    }
+
+    if (v.impact > this.prevImpact && v.impact > 0.15) {
+      const sparkCount = Math.round(v.impact * 2);
+      const frontX = v.position.x + sinYaw * 2.0;
+      const frontZ = v.position.z + cosYaw * 2.0;
+      const frontY = this.world.surfaceHeight(frontX, frontZ) + 0.4;
+      for (let i = 0; i < sparkCount; i++) {
+        this.particles.emit('spark', frontX, frontY, frontZ, sinYaw, cosYaw, v.impact);
+      }
+      this.chase.addShake(v.impact * 0.8);
+    }
+    this.prevImpact = v.impact;
+
+    if (this.trafficImpact > 0.35 && this.trafficImpact > this.prevTrafficImpact) {
+      this.chase.addShake(this.trafficImpact * 0.6);
+    }
+    this.prevTrafficImpact = this.trafficImpact;
+
+    this.particles.update(dt);
+    this.skidmarks.update(dt);
+  }
+
   update(dt: number): void {
     this.input.update();
     if (this.input.justPressed('pause')) {
@@ -437,6 +528,7 @@ export class Game {
       if (this.vehicle.impact > 0.5 && this.audioReady) this.audio.crash(this.vehicle.impact);
 
       this.updateTrafficImpact();
+      this.updateVehicleEffects(dt);
       this.traffic.update(dt, this.vehicle.position, this.vehicle.position);
       this.pedestrians.update(dt, this.vehicle.position);
       this.rules.update(dt, this.vehicle, this.world, this.pedestrians, this.trafficImpact);
@@ -449,7 +541,7 @@ export class Game {
 
     if (this.audioReady) {
       const slip = clamp01(Math.abs(this.vehicle.lateralSpeed) / 7);
-      this.audio.update(dt, this.vehicle.rpm, this.input.throttle, slip, this.vehicle.speedKmh);
+      this.audio.update(dt, this.vehicle.rpm, this.input.throttle, slip, this.vehicle.speedKmh, this.vehicle.gear);
       this.audio.setIndicator(this.indicator !== 'none' || this.input.isDown('hazard'));
     }
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Vehicle } from './vehicle';
 import type { World } from '../world/world';
-import { damp } from '../core/math';
+import { clamp01, damp } from '../core/math';
 
 export type CameraMode = 'chase' | 'far' | 'hood' | 'cinematic';
 
@@ -14,10 +14,17 @@ export class ChaseCamera {
   private lookAt = new THREE.Vector3();
   private orbit = 0;
   private fov = 68;
+  private shake = 0;
+  private shakeTime = 0;
+  private rumble = 0;
 
   constructor(aspect: number) {
     this.camera = new THREE.PerspectiveCamera(68, aspect, 0.4, 12000);
     this.camera.position.set(0, 12, -20);
+  }
+
+  addShake(amount: number): void {
+    this.shake = Math.min(1.2, this.shake + amount);
   }
 
   cycle(): CameraMode {
@@ -93,13 +100,26 @@ export class ChaseCamera {
     this.lookAt.y = damp(this.lookAt.y, target.look.y, 12, dt);
     this.lookAt.z = damp(this.lookAt.z, target.look.z, 12, dt);
 
+    const speedFactor = clamp01(vehicle.speedKmh / 120);
+    const rpmFactor = clamp01((vehicle.rpm - 3000) / 4200);
+    const targetRumble = this.mode === 'hood' ? speedFactor * 0.6 + rpmFactor * 0.4 : speedFactor * 0.15;
+    this.rumble = damp(this.rumble, targetRumble, 4, dt);
+
+    this.shake = Math.max(0, this.shake - dt * 1.8);
+    this.shakeTime += dt;
+
+    const shakeAmp = this.shake * this.shake * 0.5 + this.rumble * 0.04;
+    const sx = (Math.sin(this.shakeTime * 47.3) + Math.sin(this.shakeTime * 31.7)) * shakeAmp;
+    const sy = (Math.sin(this.shakeTime * 53.1) + Math.sin(this.shakeTime * 29.3)) * shakeAmp;
+    const sz = (Math.sin(this.shakeTime * 41.9) + Math.sin(this.shakeTime * 37.1)) * shakeAmp;
+
     if (lookBack) {
       const sinYaw = Math.sin(vehicle.yaw);
       const cosYaw = Math.cos(vehicle.yaw);
       this.camera.position.set(
-        vehicle.position.x - sinYaw * 9,
-        vehicle.position.y + 3.2,
-        vehicle.position.z - cosYaw * 9,
+        vehicle.position.x - sinYaw * 9 + sx,
+        vehicle.position.y + 3.2 + sy,
+        vehicle.position.z - cosYaw * 9 + sz,
       );
       this.camera.lookAt(
         vehicle.position.x + sinYaw * 4,
@@ -107,8 +127,8 @@ export class ChaseCamera {
         vehicle.position.z + cosYaw * 4,
       );
     } else {
-      this.camera.position.copy(this.position);
-      this.camera.lookAt(this.lookAt);
+      this.camera.position.set(this.position.x + sx, this.position.y + sy, this.position.z + sz);
+      this.camera.lookAt(this.lookAt.x + sx * 0.3, this.lookAt.y + sy * 0.3, this.lookAt.z + sz * 0.3);
     }
 
     this.fov = damp(this.fov, target.fov + Math.min(13, vehicle.speedKmh * 0.14), 3, dt);
